@@ -1,22 +1,25 @@
-# Nano-vLLM
+# Mini-vLLM
 
-A lightweight vLLM implementation built from scratch.
+A lightweight vLLM-style inference engine built from scratch, designed to be minimal, readable, and easy to customize.
 
 ## Key Features
 
-* 🚀 **Fast offline inference** - Comparable inference speeds to vLLM
-* 📖 **Readable codebase** - Clean implementation in ~ 1,200 lines of Python code
-* ⚡ **Optimization Suite** - Prefix caching, Tensor Parallelism, Torch compilation, CUDA graph, etc.
+- Pure Python implementation with clean structure
+- Supports tensor parallelism, prefix caching, and CUDA Graph capture
+- Compatible with HuggingFace configs and weights
 
 ## Installation
 
+For local development, install in editable mode:
+
 ```bash
-pip install git+https://github.com/GeeeekExplorer/nano-vllm.git
+pip install -e .
 ```
 
 ## Model Download
 
-To download the model weights manually, use the following command:
+Example for Qwen3-0.6B:
+
 ```bash
 huggingface-cli download --resume-download Qwen/Qwen3-0.6B \
   --local-dir ~/huggingface/Qwen3-0.6B/ \
@@ -25,34 +28,23 @@ huggingface-cli download --resume-download Qwen/Qwen3-0.6B \
 
 ## Quick Start
 
-See `example.py` for usage. The API mirrors vLLM's interface with minor differences in the `LLM.generate` method:
+Run `example.py` directly, or use this minimal snippet:
+
 ```python
-from nanovllm import LLM, SamplingParams
-llm = LLM("/YOUR/MODEL/PATH", enforce_eager=True, tensor_parallel_size=1)
+from minivllm import LLM, SamplingParams
+
+llm = LLM("~/huggingface/Qwen3-0.6B", enforce_eager=True, tensor_parallel_size=1)
 sampling_params = SamplingParams(temperature=0.6, max_tokens=256)
-prompts = ["Hello, Nano-vLLM."]
+prompts = ["Hello, Mini-vLLM."]
 outputs = llm.generate(prompts, sampling_params)
-outputs[0]["text"]
+print(outputs[0]["text"])
 ```
 
 ## Benchmark
 
-See `bench.py` for benchmark.
+See `bench.py` for the benchmark script. Adjust parameters based on your hardware and model size.
 
-**Test Configuration:**
-- Hardware: RTX 4070 Laptop (8GB)
-- Model: Qwen3-0.6B
-- Total Requests: 256 sequences
-- Input Length: Randomly sampled between 100–1024 tokens
-- Output Length: Randomly sampled between 100–1024 tokens
+## Notes
 
-**Performance Results:**
-| Inference Engine | Output Tokens | Time (s) | Throughput (tokens/s) |
-|----------------|-------------|----------|-----------------------|
-| vLLM           | 133,966     | 98.37    | 1361.84               |
-| Nano-vLLM      | 133,966     | 93.41    | 1434.13               |
-
-
-## Star History
-
-[![Star History Chart](https://api.star-history.com/svg?repos=GeeeekExplorer/nano-vllm&type=Date)](https://www.star-history.com/#GeeeekExplorer/nano-vllm&Date)
+- Default examples use the Qwen3 family; add or replace models in `minivllm/models`
+- Ensure CUDA and dependencies are properly installed before running

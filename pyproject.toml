@@ -20,7 +20,7 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage="https://github.com/GeeeekExplorer/mini-vllm"
+Homepage="https://github.com/wzrdl/mini-vllm"
 
 [tool.setuptools.packages.find]
 where = ["."]
