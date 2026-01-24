@@ -1,0 +1,27 @@
+--- mini-vllm/layers/activation.py
++++ nano-vllm/layers/activation.py
+@@ -1,14 +1,14 @@
+-import torch  # 张量库
+-from torch import nn  # 神经网络模块
+-import torch.nn.functional as F  # 常用函数接口
++import torch
++import torch.nn.functional as F
++from torch import nn
+ 
+ 
+-class SiluAndMul(nn.Module):  # SiLU 激活后乘法
++class SiluAndMul(nn.Module):
+ 
+-    def __init__(self):  # 初始化
+-        super().__init__()  # 父类构造
++    def __init__(self):
++        super().__init__()
+ 
+-    @torch.compile  # 编译加速
+-    def forward(self, x: torch.Tensor) -> torch.Tensor:  # 前向计算
+-        x, y = x.chunk(2, -1)  # 拆成两半
+-        return F.silu(x) * y  # SiLU(x) 与另一半逐元素相乘
++    @torch.compile
++    def forward(self, x: torch.Tensor) -> torch.Tensor:
++        x, y = x.chunk(2, -1)
++        return F.silu(x) * y
